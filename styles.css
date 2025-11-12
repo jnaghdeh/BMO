@@ -1,0 +1,346 @@
+:root {
+    --brand: #ee8f39;
+    --brand-light: #f5a862;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --bg: #ffffff;
+    --card-bg: #fafafa;
+    --radius: 16px;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* GRUNDLÆGGENDE */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin-inline: auto;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.9)),
+    url("assets/hero-bmo.jpg") center/cover no-repeat;
+    text-align: center;
+    padding: 120px 20px 100px;
+    position: relative;
+}
+
+.hero__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--brand);
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.hero__subtitle {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+.hero__image {
+    margin-top: 30px;
+    max-width: 500px;
+    width: 90%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+    transition: transform 0.3s ease;
+}
+
+.hero__image:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .hero__image {
+        max-width: 100%;
+        margin-top: 20px;
+    }
+}
+
+/* FAKTA SEKTION */
+.facts-section {
+    background: linear-gradient(to bottom, #fafafa, #ffffff);
+    padding: 80px 0;
+}
+
+.facts-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.fact-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(238, 143, 57, 0.1);
+}
+
+.fact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(238, 143, 57, 0.3);
+}
+
+.fact-card__icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    filter: grayscale(20%);
+}
+
+.fact-card__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12px;
+}
+
+.fact-card__text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .facts-section {
+        padding: 60px 0;
+    }
+
+    .facts-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* SEKTIONER */
+.section {
+    padding: 60px 0;
+}
+
+.section__title {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text);
+}
+
+/* BY-GRID */
+.city-grid {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.city-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 14px;
+    cursor: pointer;
+}
+
+/* Første kort (Frederiksberg) - fylder 4 kolonner (hele rækken) */
+.city-card:nth-child(1) {
+    grid-column: span 4;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Anden række: 2 kort (Nørrebro og Østerbro) */
+.city-card:nth-child(2),
+.city-card:nth-child(3) {
+    grid-column: span 2;
+}
+
+/* Tredje række: 2 kort (Vesterbro og Indreby) */
+.city-card:nth-child(4),
+.city-card:nth-child(5) {
+    grid-column: span 2;
+}
+
+.city-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.city-card:active {
+    transform: translateY(-2px);
+}
+
+.city-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.city-card:hover img {
+    transform: scale(1.02);
+}
+
+.city-card h3 {
+    margin: 8px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.city-card__description {
+    margin: 0;
+    padding: 0 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+    text-align: left;
+}
+
+/* Responsive: På mindre skærme stabler de sig */
+@media (max-width: 768px) {
+    .city-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .city-card:nth-child(1),
+    .city-card:nth-child(2),
+    .city-card:nth-child(3),
+    .city-card:nth-child(4),
+    .city-card:nth-child(5) {
+        grid-column: span 1;
+        max-width: 100%;
+    }
+}
+
+/* KPI-GRID */
+.kpi-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.kpi-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 18px 14px;
+}
+
+.kpi-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.kpi-card img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.kpi-card:hover img {
+    transform: scale(1.02);
+}
+
+.kpi-card h3 {
+    margin-top: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.kpi-card img {
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    max-height: 400px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.kpi-card__description {
+    margin: 12px 0 0 0;
+    padding: 0 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+    text-align: left;
+}
+
+
+
+@media (max-width: 768px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    border-top: 1px solid #eee;
+    font-size: 0.95rem;
+}
